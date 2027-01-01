@@ -18,6 +18,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+async def root():
+    return {
+        "name": "FreelanceOS API",
+        "status": "online",
+        "health": "/health",
+        "api": "/api/v1",
+        "documentation": "/docs",
+    }
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "freelanceos-api", "version": app.version}
